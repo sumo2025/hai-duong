@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "syncedAt": "2026-11-30T02:08:08Z",
+  "syncedAt": "2026-11-30T02:26:20Z",
   "rows": [
     {
       "vessel": "MV Hai Duong 09",
       "openPort": "TBN",
       "openDate": "TBD",
       "lastCargoes": "Steel pipes, woodpulp, wbp, steel products, steel products",
-      "note": "TC for 3 months",
+      "note": "TC for 4 months +/-15 days",
       "status": "Fixed",
       "updated": "30-Nov-2026"
     },
