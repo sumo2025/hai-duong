@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "syncedAt": "2026-11-30T00:40:50Z",
+  "syncedAt": "2026-11-30T02:07:50Z",
   "rows": [
     {
       "vessel": "MV Hai Duong 09",
@@ -14,10 +14,10 @@
     {
       "vessel": "MV Hai Duong 36",
       "openPort": "Vizag",
-      "openDate": "Mid Dec",
+      "openDate": "08th Dec",
       "lastCargoes": "Steel/Vehicles, Steel/Vehicles, limestone, steel products, steel cargoes",
       "note": "",
-      "status": "Open",
+      "status": "On sub",
       "updated": "30-Nov-2026"
     },
     {
