@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "syncedAt": "2026-12-03T11:33:09Z",
+  "syncedAt": "2026-12-04T07:23:53Z",
   "rows": [
     {
       "vessel": "MV Hai Duong 09",
@@ -9,7 +9,7 @@
       "lastCargoes": "Steel pipes, woodpulp, wbp, steel products, steel products",
       "note": "TC for 4 months +/-15 days",
       "status": "Fixed",
-      "updated": "3-Dec-2026"
+      "updated": "4-Dec-2026"
     },
     {
       "vessel": "MV Hai Duong 36",
@@ -18,7 +18,7 @@
       "lastCargoes": "Steel/Vehicles, Steel/Vehicles, limestone, steel products, steel cargoes",
       "note": "",
       "status": "On sub",
-      "updated": "3-Dec-2026"
+      "updated": "4-Dec-2026"
     },
     {
       "vessel": "MV Hai Duong 68",
@@ -27,7 +27,7 @@
       "lastCargoes": "Steel Products, Vehicle, steel products, limestone, cement and vehicle",
       "note": "",
       "status": "Open",
-      "updated": "3-Dec-2026"
+      "updated": "4-Dec-2026"
     }
   ]
 }
