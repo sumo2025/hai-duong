@@ -1,0 +1,32 @@
+HAI DUONG MARITIME - BAN SUA V1.6.0 (18/12/2026)
+================================================
+index.html        V1.5.4 -> V1.6.0
+open-tonnage.html V1.3.6 -> V1.4.0
+
+THAY DOI
+- Font Inter va Space Grotesk chay tu thu muc fonts/ tren chinh domain,
+  khong goi Google Fonts nua -> khach o Trung Quoc tai trang nhanh, dung font.
+- Service Worker chuyen sang file that sw.js (ban cu dung Blob URL nen chua
+  bao gio hoat dong). Web mo lai nhanh hon, mat mang van xem duoc trang da mo.
+  open-tonnage.json va fleet-data.pdf luon lay moi tu server, khong cache.
+- CSP trong trang: bo domain Google, them base-uri, form-action, worker-src.
+
+FILE CAN PUSH (cung thu muc voi index.html, ghi de file cu)
+  index.html
+  open-tonnage.html
+  sw.js                 FILE MOI
+  fonts/                THU MUC MOI - push ca thu muc (12 file .woff2 + 2 file LICENSE)
+
+KHONG DUNG VAO
+  open-tonnage.json     do GitHub Action tu cap nhat - khong ghi de
+  images/, fleet-data.pdf, CNAME, .github/   giu nguyen
+
+SAU KHI PUSH
+1. Doi 1-2 phut, mo web bang tab an danh, kiem tra font, danh sach tau.
+2. (Tuy chon) Cloudflare > Rules > Security headers > sua Content-Security-Policy:
+   bo 2 domain fonts.googleapis.com, fonts.gstatic.com va doi
+   "worker-src 'self' blob:" thanh "worker-src 'self'". Khong sua cung khong loi.
+
+VE SAU
+- Thay anh trong images/ hoac font (cung ten file) -> tang VERSION trong sw.js
+  (vd V1.6.0 -> V1.6.1) de trinh duyet bo cache cu.

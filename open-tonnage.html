@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: blob:; manifest-src 'self' blob:; object-src 'none'; font-src 'self' data: https://fonts.gstatic.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: blob:; manifest-src 'self' blob:; worker-src 'self'; object-src 'none'; font-src 'self'; base-uri 'self'; form-action 'none';">
 <title>Open Tonnage - Hai Duong Maritime Co., Ltd</title>
 <meta name="description" content="Current open positions for the Hai Duong Maritime fleet. Three self-gear tween-decker bulkers of approx 11,000 DWT trading Asia Pacific. Full particulars and last cargoes.">
 
@@ -62,10 +62,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HD Maritime">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<!-- Fonts tự host trong fonts/ (không gọi Google - khách ở Trung Quốc vẫn tải được) -->
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* === FONTS (self-hosted, OFL) === */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/inter-latin-ext-300-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/inter-latin-300-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/inter-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/inter-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/space-grotesk-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/space-grotesk-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/space-grotesk-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
 /* ==========================================================================
    === SHARED WITH index.html - KEEP BOTH FILES IN SYNC ===
    Variables, reset, layout, navbar, section base, spec table, footer and
@@ -1206,11 +1220,8 @@ footer {
 </footer>
 
 <script>
-const APP_VERSION = 'V1.3.6';
+const APP_VERSION = 'V1.4.0';
 
-/* Must match APP_VERSION in index.html so both pages share one cache bucket.
-   If they differ, each page's service worker deletes the other's cache. */
-const SW_VERSION = 'V1.5.4';
 
 /* Positions are served from our own domain. A GitHub Action reads the Google
    Sheet and writes this file into the repo, so the browser never contacts
@@ -1606,40 +1617,16 @@ function initManifest() {
 }
 
 // === SERVICE WORKER ===
-// Same strategy as index.html: network-first for pages, cache-first for assets.
-// open-tonnage.json is passed straight through so live positions are never
-// served from cache.
 function initServiceWorker() {
+  // Cache logic lives in sw.js (a real file next to this page; browsers refuse
+  // to register a service worker from a Blob URL).
   if (!('serviceWorker' in navigator)) return;
-  const swCode = 'var V="' + SW_VERSION + '",C="hd-maritime-"+V;' +
-    'self.addEventListener("install",function(e){self.skipWaiting();});' +
-    'self.addEventListener("activate",function(e){' +
-    'e.waitUntil(caches.keys().then(function(ks){' +
-    'return Promise.all(ks.filter(function(k){return k!==C;}).map(function(k){return caches.delete(k);}));' +
-    '}));self.clients.claim();});' +
-    'self.addEventListener("fetch",function(e){' +
-    'if(e.request.method!=="GET")return;' +
-    'if(e.request.url.indexOf("open-tonnage.json")>-1)return;' +
-    'if(e.request.mode==="navigate"){' +
-    'e.respondWith(fetch(new Request(e.request.url,{cache:"reload",credentials:"same-origin"})).then(function(r){' +
-    'var rc=r.clone();caches.open(C).then(function(cache){cache.put(e.request,rc);});return r;' +
-    '}).catch(function(){return caches.match(e.request);}));return;}' +
-    'e.respondWith(caches.open(C).then(function(cache){' +
-    'return cache.match(e.request).then(function(r){return r||fetch(e.request);});' +
-    '}));});';
-
-  let swUrl;
-  // iOS 12 throws SecurityError here - the app must still start normally.
-  try {
-    swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
-  } catch (e) { return; }
-
-  navigator.serviceWorker.register(swUrl).then(function (reg) {
+  navigator.serviceWorker.register('./sw.js').then(function (reg) {
     setInterval(function () { reg.update(); }, 60 * 60 * 1000);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) reg.update();
     });
-  }).catch(function () {});
+  }).catch(function (err) { console.error('Service worker registration failed:', err); });
 }
 
 // === FOOTER YEAR + EMAIL DECODE ===
