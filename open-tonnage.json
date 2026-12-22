@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "syncedAt": "2026-12-21T23:37:22Z",
+  "syncedAt": "2026-12-22T01:45:40Z",
   "rows": [
     {
       "vessel": "MV Hai Duong 09",
@@ -23,7 +23,7 @@
     {
       "vessel": "MV Hai Duong 68",
       "openPort": "Quang Ninh",
-      "openDate": "05-10th Jan 2027",
+      "openDate": "10-15th Jan 2027",
       "lastCargoes": "Steel Products, Vehicle, steel products, limestone, cement and vehicle",
       "note": "",
       "status": "Open",
